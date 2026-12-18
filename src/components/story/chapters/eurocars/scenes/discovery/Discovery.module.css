@@ -1,0 +1,83 @@
+.scene {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 5cqw, 80px);
+}
+
+.introduction {
+  display: grid;
+  place-items: center;
+  min-height: 45svh;
+  text-align: center;
+}
+
+.introduction p,
+.observation {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #f5f3ef;
+  font-size: clamp(24px, 4cqw, 52px);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.vehicle {
+  --progress: var(--scene-progress, 1);
+  --reveal: clamp(0, calc((var(--progress) - .3) * 3), 1);
+
+  width: 100%;
+  text-align: center;
+}
+
+.car {
+  max-width: 900px;
+  margin-inline: auto;
+  transform: scale(calc(.92 + var(--progress) * .08));
+}
+
+.model {
+  margin: 0 0 28px;
+  color: #b8bec4;
+  font-size: 13px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.observation {
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 20px));
+}
+
+.opportunity {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-height: 65svh;
+  text-align: center;
+}
+
+.opportunity p {
+  margin: 0;
+  color: #f5f3ef;
+  font-size: clamp(32px, 7cqw, 92px);
+  font-weight: 450;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+}
+
+.opportunity > :last-child p {
+  color: #eac5a1;
+}
+
+@container story (max-width: 650px) {
+  .vehicle {
+    --progress: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicle {
+    --progress: 1;
+  }
+}

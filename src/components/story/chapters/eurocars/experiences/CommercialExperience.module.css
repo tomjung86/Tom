@@ -1,0 +1,68 @@
+.portal {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 22px;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f5f3ef;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.circle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid #eac5a1;
+  border-radius: 50%;
+  color: #eac5a1;
+  font-size: 32px;
+  transition: background 240ms ease,color 240ms ease;
+}
+
+.portal:hover .circle {
+  background: #eac5a1;
+  color: #15191d;
+}
+
+.portal:focus-visible {
+  outline: 2px solid #eac5a1;
+  outline-offset: 10px;
+  border-radius: 10px;
+}
+
+.label {
+  display: grid;
+  gap: 8px;
+}
+
+.label strong {
+  font-size: clamp(17px,2.3cqw,28px);
+  font-weight: 450;
+  letter-spacing: -.035em;
+}
+
+.label > span {
+  color: #b8bec4;
+  font-size: 12px;
+}
+
+@container story (max-width: 650px) {
+  .circle {
+    width: 58px;
+    height: 58px;
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle {
+    transition: none;
+  }
+}

@@ -1,7 +1,10 @@
-.environment {
+.chapter {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: clamp(60px, 10cqw, 140px);
   background: radial-gradient(
-    ellipse at 75% 25%,
-    #29313d,
-    #101114 80%
+    ellipse at 50% 10%,
+    rgba(52, 65, 76, .12),
+    transparent 45%
   );
 }

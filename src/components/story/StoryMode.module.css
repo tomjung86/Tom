@@ -270,3 +270,8 @@
     animation: none;
   }
 }
+
+/* Sequential chapter navigation */
+.timelineArea {
+  position: relative;
+}

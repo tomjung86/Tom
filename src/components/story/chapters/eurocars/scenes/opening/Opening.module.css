@@ -1,0 +1,77 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: max(420px, calc(100svh - 240px));
+  padding: 40px 24px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    #202830 0%,
+    transparent 70%
+  );
+}
+
+.illustration {
+  position: absolute;
+  z-index: -1;
+  width: min(1000px, 96%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -22%);
+  opacity: .18;
+  animation: emerge 1800ms ease both;
+}
+
+.identity {
+  text-align: center;
+}
+
+.region {
+  margin: 0 0 20px;
+  color: #eac5a1;
+  font-size: clamp(10px, 1.2cqw, 14px);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.identity h1 {
+  margin: 0;
+  color: #f5f3ef;
+  font-size: clamp(36px, 11cqw, 150px);
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+
+.description {
+  margin: 22px 0 0;
+  color: #b8bec4;
+  font-size: clamp(14px, 2cqw, 24px);
+  letter-spacing: -.025em;
+}
+
+.invitation {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes emerge {
+  from { opacity: 0; }
+  to { opacity: .18; }
+}
+
+@container story (max-width: 650px) {
+  .scene {
+    min-height: max(380px, calc(100svh - 120px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustration {
+    animation: none;
+  }
+}

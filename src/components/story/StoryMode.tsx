@@ -16,6 +16,9 @@ import Antler from "./chapters/antler/Antler";
 import Uber from "./chapters/uber/Uber";
 
 import Timeline from "./navigation/Timeline";
+import ReadingProgress from "./navigation/ReadingProgress";
+import ChapterFinale from "./navigation/ChapterFinale";
+import ChapterArrows from "./navigation/ChapterArrows";
 
 import styles from "./StoryMode.module.css";
 
@@ -70,6 +73,13 @@ export default function StoryMode() {
 
   const ActiveChapter = chapterComponents[activeChapter.id];
 
+  const chapterIndex = chapters.findIndex(
+    (chapter) => chapter.id === activeChapter.id
+  );
+
+  const previousChapter = chapters[chapterIndex - 1];
+  const nextChapter = chapters[chapterIndex + 1];
+
   // Prevent accidental horizontal browser navigation.
   useEffect(() => {
     function preventHorizontalNavigation(event: WheelEvent) {
@@ -114,17 +124,31 @@ export default function StoryMode() {
         </span>
       </header>
 
-      <div className={styles.viewport}>
+      <div className={styles.viewport} data-story-viewport>
+        <ReadingProgress key={`progress-${activeChapter.id}`} />
         <div
           key={activeChapter.id}
           className={styles.chapterFrame}
           data-direction={navigation.direction}
         >
           <ActiveChapter />
+
+          {nextChapter && (
+            <ChapterFinale
+              title={nextChapter.title}
+              number={chapterIndex + 2}
+              onContinue={() => selectChapter(nextChapter.id)}
+            />
+          )}
         </div>
       </div>
 
       <div className={styles.timelineArea}>
+        <ChapterArrows
+          previous={previousChapter}
+          next={nextChapter}
+          onSelect={selectChapter}
+        />
         <Timeline
           chapters={chapters}
           activeChapterId={activeChapter.id}

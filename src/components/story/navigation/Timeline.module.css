@@ -363,3 +363,66 @@
     transition: none;
   }
 }
+
+/* Unified timeline track and reading progress */
+
+.item {
+  --segment-progress: 0%;
+  --track-color: rgba(255, 255, 255, .18);
+  --progress-color: #8bafc4;
+}
+
+.item[data-past="true"] {
+  --segment-progress: 100%;
+}
+
+.item[data-active="true"] {
+  --segment-progress: calc(
+    var(--story-reading-progress, 0) * 100%
+  );
+}
+
+.item:not(:last-child)::before {
+  top: 31px;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    var(--progress-color) 0%,
+    var(--progress-color) var(--segment-progress),
+    var(--track-color) var(--segment-progress),
+    var(--track-color) 100%
+  );
+}
+
+.item:last-child::before {
+  display: none;
+}
+
+.item[data-past="true"] .marker {
+  background: #8bafc4;
+  border-color: #8bafc4;
+}
+
+.item[data-active="true"] .marker {
+  box-shadow: 0 0 12px rgba(234, 197, 161, .35);
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .item:not(:last-child)::before {
+    top: 50%;
+    left: 13px;
+    width: 1px;
+    height: 100%;
+
+    background: linear-gradient(
+      to bottom,
+      var(--progress-color) 0%,
+      var(--progress-color) var(--segment-progress),
+      var(--track-color) var(--segment-progress),
+      var(--track-color) 100%
+    );
+  }
+}

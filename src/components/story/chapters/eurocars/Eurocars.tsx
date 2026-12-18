@@ -1,24 +1,24 @@
-import styles from "../Chapter.module.css";
-import local from "./Eurocars.module.css";
+import StoryCanvas from "@/components/story/storytelling/canvas/StoryCanvas";
+
+import Opening from "./scenes/opening/Opening";
+import Discovery from "./scenes/discovery/Discovery";
+import BusinessModel from "./scenes/business-model/BusinessModel";
+
+import Scale from "./scenes/scale/Scale";
+import Crossroads from "./scenes/crossroads/Crossroads";
+
+import styles from "./Eurocars.module.css";
 
 export default function Eurocars() {
   return (
-    <section className={`${styles.chapter} ${local.environment}`}>
-      <div className={styles.content}>
-        <span className={styles.eyebrow}>Eurocars</span>
-
-        <h1 className={styles.headline}>
-          Business without borders.
-        </h1>
-
-        <p className={styles.description}>
-          What began with an opportunity in the automotive market
-          developed into an international trading business connecting
-          Europe and South Korea. Sourcing, negotiation, logistics
-          and financial structures became the foundations of a
-          business that operated across continents.
-        </p>
+    <StoryCanvas>
+      <div className={styles.chapter}>
+        <Opening />
+        <Discovery />
+        <BusinessModel />
+        <Scale />
+        <Crossroads />
       </div>
-    </section>
+    </StoryCanvas>
   );
 }

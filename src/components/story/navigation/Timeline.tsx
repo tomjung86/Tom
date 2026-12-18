@@ -612,6 +612,11 @@ export default function Timeline({
               className={styles.item}
               data-chapter-id={chapter.id}
               data-active={isActive}
+              data-past={
+                index < chapters.findIndex(
+                  (entry) => entry.id === activeChapterId
+                )
+              }
               aria-current={isActive ? "step" : undefined}
               onClick={(event) => {
                 touchScrolling.current = false;

@@ -1,38 +1,39 @@
-.motion {
-  min-width: 0;
-
-  --scroll-progress: 1;
-  --scroll-offset: 0px;
-  --scroll-scale: 1;
-  --scroll-opacity: 1;
-}
-
+.motion,
 .inner {
   min-width: 0;
 }
 
-.motion[data-effect="rise"] > .inner {
-  opacity: var(--scroll-opacity);
-  transform: translateY(var(--scroll-offset));
+.inner {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 480ms ease-out,
+    transform 600ms cubic-bezier(.22,1,.36,1);
 }
 
-.motion[data-effect="scale"] > .inner {
-  opacity: var(--scroll-opacity);
-  transform: scale(var(--scroll-scale));
+.motion[data-revealed="false"][data-effect="rise"] > .inner {
+  opacity: .55;
+  transform: translateY(16px);
 }
 
-.motion[data-effect="fade"] > .inner {
-  opacity: var(--scroll-opacity);
+.motion[data-revealed="false"][data-effect="scale"] > .inner {
+  opacity: .55;
+  transform: scale(.975);
+}
+
+.motion[data-revealed="false"][data-effect="fade"] > .inner {
+  opacity: .55;
 }
 
 .motion:focus-within > .inner {
-  opacity: 1;
-  transform: none;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .motion[data-effect] > .inner {
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
   }
 }

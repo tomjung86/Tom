@@ -1,0 +1,147 @@
+.scene {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 5cqw, 80px);
+}
+
+.heading {
+  padding-block: clamp(60px, 12cqw, 160px);
+  text-align: center;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #f5f3ef;
+  font-size: clamp(30px, 6cqw, 76px);
+  font-weight: 450;
+  letter-spacing: -.06em;
+  line-height: 1.1;
+}
+
+.heading p {
+  margin: 20px 0 0;
+  color: #b8bec4;
+  font-size: clamp(15px, 2cqw, 23px);
+}
+
+.composition {
+  --progress: var(--scene-progress, 1);
+  width: 100%;
+  padding-block: 24px;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 8cqw, 100px);
+}
+
+.flow {
+  min-width: 0;
+}
+
+.flow h3 {
+  margin: 0 0 30px;
+  font-size: clamp(14px, 2.3cqw, 28px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.conventional h3 {
+  color: #a1a8ae;
+}
+
+.demandLed h3 {
+  color: #eac5a1;
+}
+
+.flow ol {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  --reveal: clamp(
+    0,
+    calc((var(--progress) - var(--step) * .14) * 4 + .25),
+    1
+  );
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 76px;
+  color: #d5d8da;
+  font-size: clamp(13px, 1.8cqw, 20px);
+  opacity: var(--reveal);
+}
+
+.flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: calc(50% + 21px);
+  height: calc(100% - 42px);
+  width: 1px;
+  background: currentColor;
+  opacity: .25;
+}
+
+.node {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #707a82;
+  border-radius: 50%;
+  color: #aeb6bc;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.demandLed .node {
+  border-color: #eac5a1;
+  color: #eac5a1;
+  background: rgba(234, 197, 161, .05);
+}
+
+.outcome {
+  margin: 48px auto 0;
+  color: #eac5a1;
+  font-size: clamp(20px, 3.5cqw, 42px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  text-align: center;
+  text-wrap: balance;
+  opacity: clamp(0, calc((var(--progress) - .65) * 4), 1);
+}
+
+@container story (max-width: 650px) {
+  .composition {
+    --progress: 1;
+  }
+
+  .comparison {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .flow li {
+    min-height: 64px;
+  }
+
+  .flow h3 {
+    margin-bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composition {
+    --progress: 1;
+  }
+}

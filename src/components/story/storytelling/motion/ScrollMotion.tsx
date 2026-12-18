@@ -11,134 +11,85 @@ interface ScrollMotionProps {
   effect?: "rise" | "scale" | "fade" | "none";
 }
 
-function findScrollContainer(
-  element: HTMLElement
-): HTMLElement | null {
-  let parent = element.parentElement;
-
-  while (parent) {
-    const style = window.getComputedStyle(parent);
-
-    if (
-      /auto|scroll/.test(style.overflowY) &&
-      parent.scrollHeight > parent.clientHeight
-    ) {
-      return parent;
-    }
-
-    parent = parent.parentElement;
-  }
-
-  return null;
-}
-
-function clamp(value: number) {
-  return Math.max(0, Math.min(1, value));
-}
-
 export default function ScrollMotion({
   children,
   className,
   effect = "rise",
 }: ScrollMotionProps) {
   const element = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const target = element.current;
+    const inner = content.current;
 
-    if (!target) return;
+    if (!target || !inner) return;
 
     const preference = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
 
-    const root = findScrollContainer(target);
-    const scrollTarget = root ?? window;
+    let observer: IntersectionObserver | null = null;
 
-    let frame = 0;
-
-    function update() {
-      frame = 0;
-
-      if (!target) return;
-
-      if (preference.matches) {
-        target.style.setProperty("--scroll-progress", "1");
-        target.style.setProperty("--scroll-offset", "0px");
-        target.style.setProperty("--scroll-scale", "1");
-        target.style.setProperty("--scroll-opacity", "1");
-        return;
-      }
-
-      const bounds = target.getBoundingClientRect();
-
-      const rootBounds = root?.getBoundingClientRect();
-
-      const top = rootBounds?.top ?? 0;
-      const height = root?.clientHeight ?? window.innerHeight;
-
-      const start = top + height * 0.94;
-      const end = top + height * 0.24;
-
-      const progress = clamp(
-        (start - bounds.top) / Math.max(1, start - end)
-      );
-
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      target.style.setProperty(
-        "--scroll-progress",
-        progress.toFixed(4)
-      );
-
-      target.style.setProperty(
-        "--scroll-offset",
-        `${(1 - eased) * 42}px`
-      );
-
-      target.style.setProperty(
-        "--scroll-scale",
-        `${0.94 + eased * 0.06}`
-      );
-
-      target.style.setProperty(
-        "--scroll-opacity",
-        `${0.15 + eased * 0.85}`
-      );
+    function reveal() {
+      target?.setAttribute("data-revealed", "true");
+      observer?.disconnect();
     }
 
-    function schedule() {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
+    if (
+      effect === "none" ||
+      preference.matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      reveal();
+      return;
     }
 
-    scrollTarget.addEventListener("scroll", schedule, {
-      passive: true,
-    });
+    const bounds = inner.getBoundingClientRect();
 
-    window.addEventListener("resize", schedule);
+    if (
+      bounds.top < window.innerHeight &&
+      bounds.bottom > 0
+    ) {
+      reveal();
+      return;
+    }
 
-    preference.addEventListener("change", schedule);
+    try {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            reveal();
+          }
+        },
+        {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0,
+        }
+      );
 
-    const observer = new ResizeObserver(schedule);
+      target.setAttribute("data-revealed", "false");
+      observer.observe(inner);
+    } catch {
+      reveal();
+    }
 
-    observer.observe(target);
+    function handlePreference() {
+      if (preference.matches) reveal();
+    }
 
-    if (root) observer.observe(root);
-
-    update();
+    preference.addEventListener("change", handlePreference);
 
     return () => {
-      scrollTarget.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      preference.removeEventListener("change", schedule);
-
-      observer.disconnect();
-
-      if (frame) cancelAnimationFrame(frame);
+      observer?.disconnect();
+      preference.removeEventListener(
+        "change",
+        handlePreference
+      );
+      target.removeAttribute("data-revealed");
     };
-  }, []);
+  }, [effect]);
 
   return (
     <div
@@ -149,7 +100,7 @@ export default function ScrollMotion({
       ].filter(Boolean).join(" ")}
       data-effect={effect}
     >
-      <div className={styles.inner}>
+      <div ref={content} className={styles.inner}>
         {children}
       </div>
     </div>

@@ -1,0 +1,51 @@
+.foundation,
+.structure,
+.lighting,
+.vehicles,
+.facade,
+.forecourt {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.foundation {
+  opacity: clamp(0, calc(var(--scene-progress, 0) * 6 + .2), 1);
+}
+
+.structure {
+  --build: clamp(0, calc((var(--scene-progress, 0) - .08) * 5), 1);
+  opacity: var(--build);
+  transform: translateY(calc((1 - var(--build)) * -24px));
+}
+
+.lighting {
+  opacity: clamp(0, calc((var(--scene-progress, 0) - .3) * 6), 1);
+}
+
+.vehicles {
+  --arrival: clamp(0, calc((var(--scene-progress, 0) - .22) * 5), 1);
+  opacity: var(--arrival);
+  transform: translateY(calc((1 - var(--arrival)) * 15px));
+}
+
+.facade {
+  --glass: clamp(0, calc((var(--scene-progress, 0) - .38) * 6), 1);
+  opacity: var(--glass);
+  transform: translateY(calc((1 - var(--glass)) * -12px));
+}
+
+.forecourt {
+  opacity: clamp(0, calc((var(--scene-progress, 0) - .48) * 6), 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foundation,
+  .structure,
+  .lighting,
+  .vehicles,
+  .facade,
+  .forecourt {
+    opacity: 1;
+    transform: none;
+  }
+}

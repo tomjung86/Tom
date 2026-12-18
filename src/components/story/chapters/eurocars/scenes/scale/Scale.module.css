@@ -1,0 +1,64 @@
+.scene {
+  display: grid;
+  align-content: center;
+  gap: clamp(48px, 8cqw, 110px);
+  max-width: 1180px;
+  min-height: 85svh;
+  margin-inline: auto;
+  padding: 80px clamp(24px, 5cqw, 80px);
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  color: #eac5a1;
+  font-size: clamp(24px, 3.5cqw, 46px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  align-items: center;
+  gap: clamp(16px, 3cqw, 40px);
+}
+
+.metric {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.metric strong {
+  color: #f5f3ef;
+  font-size: clamp(30px, 7cqw, 100px);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric span {
+  color: #b8bec4;
+  font-size: clamp(12px, 1.5cqw, 18px);
+}
+
+.statement {
+  margin: 0;
+  color: #b8bec4;
+  font-size: clamp(19px, 3cqw, 38px);
+  line-height: 1.4;
+  letter-spacing: -.035em;
+}
+
+@container story (max-width: 650px) {
+  .metrics {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .metric strong {
+    font-size: clamp(48px, 13cqw, 82px);
+  }
+}
