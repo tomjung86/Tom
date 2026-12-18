@@ -1,3 +1,4 @@
+import FirstIdea from "./scenes/first-idea/FirstIdea";
 import StoryCanvas from "@/components/story/storytelling/canvas/StoryCanvas";
 import ScrollInvitation from "@/components/story/storytelling/canvas/ScrollInvitation";
 
@@ -21,6 +22,7 @@ export default function Beginning() {
 
       <Arrival />
       <Seoul />
+      <FirstIdea />
       <Tutoring />
     </StoryCanvas>
   );
