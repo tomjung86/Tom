@@ -1,0 +1,52 @@
+.container {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 32px;
+  background: #101010;
+  color: #ffffff;
+}
+
+.back {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  font-size: 14px;
+  opacity: 0.7;
+  transition: opacity 200ms ease;
+}
+
+.back:hover {
+  opacity: 1;
+}
+
+.back:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+
+.introduction {
+  text-align: center;
+}
+
+.label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+
+.introduction h1 {
+  margin: 0;
+  font-size: clamp(100px, 25vw, 320px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
+  }
+}
