@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ComponentType } from "react";
 
 import { chapters } from "@/content/story/chapters";
@@ -33,8 +33,36 @@ const chapterComponents = {
 } satisfies Record<ChapterId, ComponentType>;
 
 export default function StoryMode() {
-  const [activeChapterId, setActiveChapterId] =
-    useState<string>(chapters[0].id);
+  const [navigation, setNavigation] = useState<{
+    chapterId: string;
+    direction: "forward" | "backward";
+  }>({
+    chapterId: chapters[0].id,
+    direction: "forward",
+  });
+
+  const activeChapterId = navigation.chapterId;
+
+  const selectChapter = useCallback((chapterId: string) => {
+    setNavigation((previous) => {
+      if (previous.chapterId === chapterId) return previous;
+
+      const from = chapters.findIndex(
+        (chapter) => chapter.id === previous.chapterId
+      );
+
+      const to = chapters.findIndex(
+        (chapter) => chapter.id === chapterId
+      );
+
+      if (to < 0) return previous;
+
+      return {
+        chapterId,
+        direction: to > from ? "forward" : "backward",
+      };
+    });
+  }, []);
 
   const activeChapter =
     chapters.find((chapter) => chapter.id === activeChapterId)
@@ -90,6 +118,7 @@ export default function StoryMode() {
         <div
           key={activeChapter.id}
           className={styles.chapterFrame}
+          data-direction={navigation.direction}
         >
           <ActiveChapter />
         </div>
@@ -99,7 +128,7 @@ export default function StoryMode() {
         <Timeline
           chapters={chapters}
           activeChapterId={activeChapter.id}
-          onSelect={setActiveChapterId}
+          onSelect={selectChapter}
         />
       </div>
     </main>

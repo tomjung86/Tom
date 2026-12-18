@@ -297,3 +297,69 @@
   scroll-snap-type: none;
   scroll-behavior: auto;
 }
+
+/* Continuous visual response to timeline position. */
+
+.item {
+  --proximity: 0;
+
+  color: rgba(
+    255, 255, 255,
+    calc(0.45 + var(--proximity) * 0.55)
+  );
+
+  transition: none;
+}
+
+.item .marker {
+  transform: scale(
+    calc(0.85 + var(--proximity) * 0.65)
+  );
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.item .title {
+  transform: scale(
+    calc(0.94 + var(--proximity) * 0.12)
+  );
+
+  transition: none;
+}
+
+.item[data-active="true"] .marker {
+  transform: scale(
+    calc(1 + var(--proximity) * 0.7)
+  );
+}
+
+.item[data-active="true"] .title {
+  transform: scale(
+    calc(1 + var(--proximity) * 0.08)
+  );
+}
+
+.item:hover,
+.item:focus-visible {
+  color: #ffffff;
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .item .title,
+  .item[data-active="true"] .title {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item .marker,
+  .item .title,
+  .item[data-active="true"] .marker,
+  .item[data-active="true"] .title {
+    transform: none;
+    transition: none;
+  }
+}
