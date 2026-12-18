@@ -1,0 +1,7 @@
+.environment {
+  background: radial-gradient(
+    ellipse at 75% 25%,
+    #382635,
+    #101114 80%
+  );
+}

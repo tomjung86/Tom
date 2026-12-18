@@ -179,3 +179,22 @@
     transition: none;
   }
 }
+
+/* Contain horizontal gestures within Story Mode. */
+.container {
+  overscroll-behavior-x: none;
+}
+
+.viewport {
+  overscroll-behavior-x: contain;
+}
+
+/* Prevent horizontal browser overscroll in Story Mode. */
+:global(html):has(.container),
+:global(body):has(.container) {
+  overscroll-behavior-x: none;
+}
+
+.container {
+  overscroll-behavior-x: none;
+}
