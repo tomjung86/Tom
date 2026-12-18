@@ -1,3 +1,4 @@
+import ScrollMotion from "@/components/story/storytelling/motion/ScrollMotion";
 import FirstIdea from "./scenes/first-idea/FirstIdea";
 import StoryCanvas from "@/components/story/storytelling/canvas/StoryCanvas";
 import ScrollInvitation from "@/components/story/storytelling/canvas/ScrollInvitation";
@@ -22,6 +23,13 @@ export default function Beginning() {
 
       <Arrival />
       <Seoul />
+
+      <ScrollMotion
+        className={styles.entrepreneurialTransition}
+        effect="rise"
+      >
+        <p>This is where my entrepreneurial journey began.</p>
+      </ScrollMotion>
       <FirstIdea />
       <Tutoring />
     </StoryCanvas>

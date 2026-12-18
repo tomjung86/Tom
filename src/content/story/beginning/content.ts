@@ -19,10 +19,18 @@ export const beginningContent = {
 
   tutoring: {
     year: "2007",
-    heading: "The first income.",
-    morning: "06:00",
-    evening: "21:00",
-    duration: "10 min",
-    clients: "15",
+    validation: {
+      heading: "Validation",
+      teachers: 1,
+      clients: 15,
+      statement: "The demand was there.",
+    },
+    scale: {
+      heading: "Scale",
+      teachers: 4,
+      clients: 50,
+      statement: "The business grew beyond my own capacity.",
+    },
+    closing: "My first business venture.",
   },
 } as const;
