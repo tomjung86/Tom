@@ -1,4 +1,5 @@
-import Reveal from "@/components/story/storytelling/motion/Reveal";
+import ScrollMotion from "@/components/story/storytelling/motion/ScrollMotion";
+import StickyScene from "@/components/story/storytelling/canvas/StickyScene";
 import StoryTile from "@/components/story/storytelling/tiles/StoryTile";
 import { beginningContent } from "@/content/story/beginning/content";
 
@@ -15,27 +16,29 @@ export default function Arrival() {
       className={styles.scene}
       aria-label="Moving to South Korea"
     >
-      <Reveal className={styles.map}>
-        <StoryTile>
-          <ArrivalMap />
-        </StoryTile>
-      </Reveal>
+      <StickyScene>
+        <div className={styles.journey}>
+          <div className={styles.map}>
+            <StoryTile>
+              <ArrivalMap />
+            </StoryTile>
+          </div>
 
-      <Reveal
-        className={styles.identity}
-        direction="right"
-      >
-        <StoryTile variant="transparent">
-          <p>{content.birthplace}</p>
-          <p>{content.childhood}</p>
-        </StoryTile>
-      </Reveal>
+          <div className={styles.identity}>
+            <p>{content.birthplace}</p>
+            <p>{content.childhood}</p>
+          </div>
+        </div>
+      </StickyScene>
 
       <div className={styles.statements}>
         {content.statements.map((statement) => (
-          <Reveal key={statement}>
+          <ScrollMotion
+            key={statement}
+            effect="rise"
+          >
             <p>{statement}</p>
-          </Reveal>
+          </ScrollMotion>
         ))}
       </div>
     </section>

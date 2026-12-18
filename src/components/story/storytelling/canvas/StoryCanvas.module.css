@@ -6,3 +6,9 @@
   overflow: clip;
   color: #f5f3ef;
 }
+
+.canvas {
+  container-name: story;
+  container-type: inline-size;
+  overflow: visible;
+}

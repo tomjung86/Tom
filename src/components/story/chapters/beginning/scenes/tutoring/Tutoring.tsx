@@ -1,5 +1,4 @@
-import Reveal from "@/components/story/storytelling/motion/Reveal";
-import StoryTile from "@/components/story/storytelling/tiles/StoryTile";
+import ScrollMotion from "@/components/story/storytelling/motion/ScrollMotion";
 import { beginningContent } from "@/content/story/beginning/content";
 
 import styles from "./Tutoring.module.css";
@@ -12,42 +11,38 @@ export default function Tutoring() {
       className={styles.scene}
       aria-label="Early English tutoring"
     >
-      <Reveal className={styles.heading}>
+      <ScrollMotion
+        className={styles.heading}
+        effect="scale"
+      >
         <p>{content.year}</p>
         <h2>{content.heading}</h2>
-      </Reveal>
+      </ScrollMotion>
 
-      <Reveal className={styles.morning}>
-        <StoryTile>
-          <div className={styles.time}>
-            <strong>{content.morning}</strong>
-            <span>Morning calls</span>
-          </div>
-        </StoryTile>
-      </Reveal>
+      <div className={styles.schedule}>
+        <ScrollMotion className={styles.time}>
+          <strong>{content.morning}</strong>
+          <span>Morning calls</span>
+        </ScrollMotion>
 
-      <Reveal className={styles.duration}>
-        <StoryTile variant="paper" rotation={2}>
-          <div className={styles.time}>
-            <strong>{content.duration}</strong>
-            <span>Per lesson</span>
-          </div>
-        </StoryTile>
-      </Reveal>
+        <ScrollMotion className={styles.time}>
+          <strong>{content.duration}</strong>
+          <span>Per lesson</span>
+        </ScrollMotion>
 
-      <Reveal className={styles.evening}>
-        <StoryTile>
-          <div className={styles.time}>
-            <strong>{content.evening}</strong>
-            <span>Evening calls</span>
-          </div>
-        </StoryTile>
-      </Reveal>
+        <ScrollMotion className={styles.time}>
+          <strong>{content.evening}</strong>
+          <span>Evening calls</span>
+        </ScrollMotion>
+      </div>
 
-      <Reveal className={styles.clients}>
+      <ScrollMotion
+        className={styles.clients}
+        effect="scale"
+      >
         <strong>~{content.clients}</strong>
         <span>Adult clients</span>
-      </Reveal>
+      </ScrollMotion>
     </section>
   );
 }

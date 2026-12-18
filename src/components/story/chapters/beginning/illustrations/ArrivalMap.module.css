@@ -38,3 +38,26 @@
     animation: none;
   }
 }
+
+.route {
+  animation: none;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: calc(
+    1000 * (1 - var(--scene-progress, 1))
+  );
+}
+
+.pulse {
+  animation: none;
+  opacity: var(--scene-progress, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route {
+    stroke-dashoffset: 0;
+  }
+
+  .pulse {
+    opacity: 1;
+  }
+}

@@ -1,18 +1,19 @@
 .scene {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 48px);
   width: min(1180px, 100%);
   margin-inline: auto;
-  padding: 80px clamp(24px, 6vw, 80px) 180px;
+  padding-inline: clamp(24px, 5cqw, 80px);
   box-sizing: border-box;
 }
 
-.label {
-  grid-column: 3 / 13;
+.stationScene {
+  display: grid;
+  gap: 24px;
+  width: min(820px, 100%);
+  margin-inline: auto;
+  padding-block: 24px;
 }
 
-.label p {
+.label {
   margin: 0;
   color: #eac5a1;
   font-size: 11px;
@@ -20,48 +21,29 @@
   text-transform: uppercase;
 }
 
-.station {
-  grid-column: 3 / 13;
-}
-
 .language {
-  grid-column: 1 / 6;
-  position: relative;
-  z-index: 1;
-  margin-top: -70px;
+  padding-block: clamp(100px, 20cqw, 260px);
+  text-align: center;
 }
 
-.languageContent {
-  padding: clamp(20px, 4vw, 48px);
-}
-
-.languageContent span {
+.language span {
   display: block;
-  font-size: clamp(48px, 7vw, 94px);
+  font-size: clamp(64px, 15cqw, 190px);
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.08em;
 }
 
-.languageContent p {
-  max-width: 240px;
-  margin: 20px 0 0;
-  font-size: 14px;
+.language p {
+  max-width: 420px;
+  margin: 32px auto 0;
+  color: #a4a4aa;
+  font-size: clamp(15px, 2cqw, 22px);
   line-height: 1.7;
 }
 
-@media (max-width: 700px) {
+@container story (max-width: 650px) {
   .scene {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 64px 18px;
-  }
-
-  .label,
-  .station,
-  .language {
-    grid-column: 1;
-  }
-
-  .language {
-    margin-top: 0;
+    padding-inline: 16px;
   }
 }

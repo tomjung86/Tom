@@ -1,4 +1,5 @@
-import Reveal from "@/components/story/storytelling/motion/Reveal";
+import ScrollMotion from "@/components/story/storytelling/motion/ScrollMotion";
+import StickyScene from "@/components/story/storytelling/canvas/StickyScene";
 import StoryTile from "@/components/story/storytelling/tiles/StoryTile";
 import { beginningContent } from "@/content/story/beginning/content";
 
@@ -14,35 +15,30 @@ export default function Seoul() {
       className={styles.scene}
       aria-label="Seoul in 2006"
     >
-      <Reveal className={styles.label}>
-        <p>{content.location} / {content.year}</p>
-      </Reveal>
+      <StickyScene>
+        <div className={styles.stationScene}>
+          <p className={styles.label}>
+            {content.location} / {content.year}
+          </p>
 
-      <Reveal className={styles.station}>
-        <StoryTile
-          caption="Seoul subway · Illustrative reconstruction"
-        >
-          <SubwayStation />
-        </StoryTile>
-      </Reveal>
+          <StoryTile
+            caption="Seoul subway · Illustrative reconstruction"
+          >
+            <SubwayStation />
+          </StoryTile>
+        </div>
+      </StickyScene>
 
-      <Reveal
+      <ScrollMotion
         className={styles.language}
-        direction="left"
+        effect="scale"
       >
-        <StoryTile
-          variant="paper"
-          rotation={-2}
-        >
-          <div className={styles.languageContent}>
-            <span lang="ko">
-              {content.alphabet}
-            </span>
+        <span lang="ko">
+          {content.alphabet}
+        </span>
 
-            <p>{content.statement}</p>
-          </div>
-        </StoryTile>
-      </Reveal>
+        <p>{content.statement}</p>
+      </ScrollMotion>
     </section>
   );
 }

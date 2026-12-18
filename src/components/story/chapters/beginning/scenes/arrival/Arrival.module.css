@@ -1,29 +1,29 @@
 .scene {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 48px);
-  align-items: center;
   width: min(1180px, 100%);
   margin-inline: auto;
-  padding: clamp(90px, 14vh, 180px) clamp(24px, 6vw, 80px);
+  padding-inline: clamp(24px, 5cqw, 80px);
   box-sizing: border-box;
 }
 
+.journey {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 4cqw, 48px);
+  padding-block: 24px;
+}
+
 .map {
-  grid-column: 1 / 10;
-  grid-row: 1;
+  width: min(820px, 100%);
 }
 
 .identity {
-  grid-column: 8 / 13;
-  grid-row: 2;
-  padding-block: 24px;
+  text-align: center;
 }
 
 .identity p {
   margin: 0;
-  font-size: clamp(18px, 2.3vw, 32px);
-  line-height: 1.6;
+  font-size: clamp(18px, 2.8cqw, 34px);
+  line-height: 1.5;
   letter-spacing: -0.04em;
 }
 
@@ -32,42 +32,34 @@
 }
 
 .statements {
-  grid-column: 2 / 12;
-  padding-block: clamp(60px, 12vh, 140px);
+  display: grid;
+  gap: clamp(24px, 6cqw, 80px);
+  padding-block: clamp(100px, 18cqw, 240px);
+  text-align: center;
 }
 
 .statements p {
   margin: 0;
-  font-size: clamp(36px, 6.8vw, 94px);
+  font-size: clamp(32px, 7cqw, 100px);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.065em;
 }
 
 .statements > div:nth-child(2) {
-  margin-left: 8%;
   color: #b9b9bd;
 }
 
 .statements > div:nth-child(3) {
-  margin-left: 16%;
   color: #eac5a1;
 }
 
-@media (max-width: 700px) {
+@container story (max-width: 650px) {
   .scene {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 64px 18px;
+    padding-inline: 16px;
   }
 
-  .map,
-  .identity,
-  .statements {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .statements > div:nth-child(n) {
-    margin-left: 0;
+  .journey {
+    padding-block: 60px;
   }
 }

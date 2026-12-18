@@ -1,0 +1,44 @@
+.scene {
+  position: relative;
+  min-width: 0;
+
+  --scene-viewport: 70svh;
+  --scene-progress: 1;
+
+  min-height: calc(var(--scene-viewport) * 1.8);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+
+  display: grid;
+  align-content: center;
+
+  min-height: var(--scene-viewport);
+  min-width: 0;
+}
+
+@container story (max-width: 650px) {
+  .scene {
+    min-height: auto;
+    --scene-progress: 1 !important;
+  }
+
+  .sticky {
+    position: relative;
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    min-height: auto;
+    --scene-progress: 1 !important;
+  }
+
+  .sticky {
+    position: relative;
+    min-height: auto;
+  }
+}

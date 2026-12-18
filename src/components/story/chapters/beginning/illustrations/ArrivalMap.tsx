@@ -75,6 +75,7 @@ export default function ArrivalMap() {
 
       <path
         className={styles.route}
+        pathLength={1000}
         d="M222 170Q410 -10 611 209"
         fill="none"
         stroke="url(#arrival-route)"

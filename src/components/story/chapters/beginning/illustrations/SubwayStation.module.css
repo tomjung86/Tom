@@ -39,3 +39,41 @@
     animation: none;
   }
 }
+
+.train {
+  animation: none;
+
+  transform:
+    translate(
+      calc(-32px + 48px * var(--scene-progress, 1)),
+      calc(-12px + 22px * var(--scene-progress, 1))
+    )
+    scale(
+      calc(0.65 + 0.43 * var(--scene-progress, 1))
+    );
+
+  opacity: calc(
+    0.65 + 0.35 * var(--scene-progress, 1)
+  );
+}
+
+.air {
+  animation: none;
+
+  stroke-dashoffset: calc(
+    -440 * var(--scene-progress, 1)
+  );
+
+  opacity: var(--scene-progress, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .train {
+    transform: none;
+    opacity: 1;
+  }
+
+  .air {
+    opacity: 1;
+  }
+}

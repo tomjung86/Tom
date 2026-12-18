@@ -1,0 +1,38 @@
+.motion {
+  min-width: 0;
+
+  --scroll-progress: 1;
+  --scroll-offset: 0px;
+  --scroll-scale: 1;
+  --scroll-opacity: 1;
+}
+
+.inner {
+  min-width: 0;
+}
+
+.motion[data-effect="rise"] > .inner {
+  opacity: var(--scroll-opacity);
+  transform: translateY(var(--scroll-offset));
+}
+
+.motion[data-effect="scale"] > .inner {
+  opacity: var(--scroll-opacity);
+  transform: scale(var(--scroll-scale));
+}
+
+.motion[data-effect="fade"] > .inner {
+  opacity: var(--scroll-opacity);
+}
+
+.motion:focus-within > .inner {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion[data-effect] > .inner {
+    opacity: 1;
+    transform: none;
+  }
+}
