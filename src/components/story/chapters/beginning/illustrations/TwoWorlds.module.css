@@ -1,0 +1,245 @@
+.worlds {
+  --progress: var(--scene-progress, 1);
+  --departure: clamp(0, calc(var(--progress) * 4 + .3), 1);
+  --travel: clamp(0, calc((var(--progress) - .15) * 2.8), 1);
+  --arrival: clamp(0, calc((var(--progress) - .4) * 2.5), 1);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(36px, .3fr) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  gap: 0;
+}
+
+.worlds figure {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.worlds figure > svg {
+  display: block;
+  overflow: visible;
+}
+
+.worlds figcaption {
+  margin-top: 12px;
+  color: #e5d9ca;
+  font-size: clamp(11px, 1.5cqw, 17px);
+  font-weight: 450;
+  letter-spacing: .08em;
+}
+
+.netherlands {
+  opacity: var(--departure);
+  transform: translateY(
+    calc((1 - var(--departure)) * 24px)
+  );
+}
+
+.korea {
+  opacity: var(--arrival);
+  transform: translateY(
+    calc((1 - var(--arrival)) * 32px)
+  );
+}
+
+.connection {
+  align-self: center;
+  margin-bottom: 30%;
+}
+
+.connection svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.routeBase {
+  stroke: #eac5a1;
+  stroke-width: 1;
+  opacity: .12;
+}
+
+.route {
+  stroke: #eac5a1;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--travel));
+}
+
+.destination {
+  opacity: var(--arrival);
+}
+
+.netherlands :global(.dutch-windmill-sails) {
+  transform-origin: 101px 116px;
+  transform: rotate(
+    calc(var(--progress) * 180deg)
+  );
+}
+
+@container story (max-width: 650px) {
+  .worlds {
+    --departure: 1;
+    --travel: 1;
+    --arrival: 1;
+    grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  }
+
+  .worlds figcaption {
+    letter-spacing: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worlds {
+    --departure: 1;
+    --travel: 1;
+    --arrival: 1;
+  }
+
+  .netherlands,
+  .korea,
+  .netherlands :global(.dutch-windmill-sails) {
+    transform: none;
+  }
+}
+
+
+/* ========================================
+   SEOUL: DAY TO NIGHT
+   ======================================== */
+
+.worlds {
+  --night: clamp(
+    0,
+    calc((var(--progress) - .58) * 3.2),
+    1
+  );
+
+  --tower-light: clamp(
+    0,
+    calc((var(--progress) - .85) * 8),
+    1
+  );
+}
+
+.worlds figure {
+  display: grid;
+  grid-template-rows: auto 4.5em;
+  align-self: start;
+}
+
+.worlds figcaption {
+  max-width: 290px;
+  margin: 18px auto 0;
+  font-size: clamp(14px, 2cqw, 23px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.netherlands figcaption {
+  color: #e8e0d5;
+}
+
+.korea figcaption {
+  color: #e8e0d5;
+  opacity: clamp(
+    0,
+    calc((var(--progress) - .45) * 4),
+    1
+  );
+}
+
+.korea :global(.seoul-night-glow) {
+  opacity: var(--night);
+}
+
+.korea :global(.seoul-mountains) {
+  fill: color-mix(
+    in srgb,
+    #34413f,
+    #202b40 calc(var(--night) * 100%)
+  );
+}
+
+.korea :global(.seoul-building) {
+  filter: brightness(
+    calc(1 - var(--night) * .48)
+  );
+}
+
+.korea :global(.seoul-window) {
+  fill: #f2d7a0;
+  fill-opacity: calc(.12 + var(--light) * .88);
+}
+
+.korea :global(.seoul-window-dark) {
+  fill-opacity: .07;
+}
+
+.korea :global(.seoul-light-0) {
+  --light: clamp(0, calc((var(--progress) - .63) * 10), 1);
+}
+
+.korea :global(.seoul-light-1) {
+  --light: clamp(0, calc((var(--progress) - .67) * 10), 1);
+}
+
+.korea :global(.seoul-light-2) {
+  --light: clamp(0, calc((var(--progress) - .71) * 10), 1);
+}
+
+.korea :global(.seoul-light-3) {
+  --light: clamp(0, calc((var(--progress) - .75) * 10), 1);
+}
+
+.korea :global(.seoul-light-4) {
+  --light: clamp(0, calc((var(--progress) - .79) * 10), 1);
+}
+
+.korea :global(.seoul-tower-shaft) {
+  fill: color-mix(
+    in srgb,
+    #c5cbc6,
+    #85b6e4 calc(var(--tower-light) * 100%)
+  );
+
+  filter: drop-shadow(
+    0 0 calc(var(--tower-light) * 5px)
+    rgba(117, 176, 239, .65)
+  );
+}
+
+.korea :global(.seoul-tower-window) {
+  opacity: calc(.25 + var(--tower-light) * .75);
+}
+
+.korea :global(.seoul-tower-beacon) {
+  opacity: var(--tower-light);
+}
+
+@container story (max-width: 650px) {
+  .worlds {
+    --progress: 1;
+  }
+
+  .worlds figure {
+    grid-template-rows: auto auto;
+  }
+
+  .worlds figcaption {
+    margin-top: 10px;
+    font-size: clamp(12px, 3.5cqw, 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worlds {
+    --progress: 1;
+  }
+}

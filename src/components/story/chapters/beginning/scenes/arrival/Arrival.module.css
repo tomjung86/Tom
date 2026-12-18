@@ -12,8 +12,8 @@
   padding-block: 24px;
 }
 
-.map {
-  width: min(820px, 100%);
+.illustration {
+  width: min(1000px, 100%);
 }
 
 .identity {

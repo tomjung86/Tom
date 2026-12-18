@@ -1,9 +1,8 @@
 import ScrollMotion from "@/components/story/storytelling/motion/ScrollMotion";
 import StickyScene from "@/components/story/storytelling/canvas/StickyScene";
-import StoryTile from "@/components/story/storytelling/tiles/StoryTile";
 import { beginningContent } from "@/content/story/beginning/content";
 
-import ArrivalMap from "../../illustrations/ArrivalMap";
+import TwoWorlds from "../../illustrations/TwoWorlds";
 
 import styles from "./Arrival.module.css";
 
@@ -18,25 +17,16 @@ export default function Arrival() {
     >
       <StickyScene>
         <div className={styles.journey}>
-          <div className={styles.map}>
-            <StoryTile>
-              <ArrivalMap />
-            </StoryTile>
+          <div className={styles.illustration}>
+            <TwoWorlds />
           </div>
 
-          <div className={styles.identity}>
-            <p>{content.birthplace}</p>
-            <p>{content.childhood}</p>
-          </div>
         </div>
       </StickyScene>
 
       <div className={styles.statements}>
         {content.statements.map((statement) => (
-          <ScrollMotion
-            key={statement}
-            effect="rise"
-          >
+          <ScrollMotion key={statement} effect="rise">
             <p>{statement}</p>
           </ScrollMotion>
         ))}

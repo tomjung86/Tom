@@ -1,8 +1,7 @@
 export const beginningContent = {
   arrival: {
-    year: "2006",
-    birthplace: "Born in South Korea.",
     childhood: "Raised in the Netherlands.",
+    returnJourney: "Returned to South Korea, my country of birth.",
     statements: [
       "No plan.",
       "No money.",
