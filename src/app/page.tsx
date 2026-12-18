@@ -6,11 +6,8 @@ import { useEffect, useState } from "react";
 
 const navigation = [
   { label: "About me", href: "/about", ready: false },
-  { label: "Experience", href: "/experience", ready: false },
-  { label: "Projects", href: "/projects", ready: false },
-  { label: "Perspectives", href: "/perspectives", ready: false },
-  { label: "Photography", href: "/photography", ready: false },
-  { label: "My story", href: "/story", ready: true },
+  { label: "Career", href: "/career", ready: false },
+  { label: "Journey", href: "/story", ready: true },
 ];
 
 export default function Home() {
@@ -74,10 +71,11 @@ export default function Home() {
 
       <header className="topbar">
         <Link href="/" className="wordmark">
-          Tom Schorel<span>.</span>
+          Tom<span>.</span>
         </Link>
 
-        <button
+        <div className="topbar-actions">
+          <button
           className="glass menu-button"
           aria-expanded={panel === "menu"}
           onClick={() => {
@@ -90,6 +88,7 @@ export default function Home() {
             {panel === "menu" ? "×" : "☰"}
           </span>
         </button>
+        </div>
       </header>
 
       {/* ========================================
@@ -97,39 +96,68 @@ export default function Home() {
           ======================================== */}
 
       <section className="hero">
-        <div className="identity">
-          <button
-            className="portrait"
-            aria-label="Open personal profile"
-            aria-expanded={panel === "profile"}
-            onClick={() => {
-              setPreview(null);
-              setPanel(
-                panel === "profile" ? null : "profile"
-              );
-            }}
-          >
+        <button
+          type="button"
+          className="identity identity-button"
+          aria-label="View Tom Schorel's personal profile"
+          aria-expanded={panel === "profile"}
+          onClick={() => {
+            setPreview(null);
+            setPanel(
+              panel === "profile" ? null : "profile"
+            );
+          }}
+        >
+          <span className="portrait">
             <Image
               src="/img/landing/tom_big.jpg"
-              alt="Tom Schorel"
+              alt=""
               fill
               sizes="100px"
               className="portrait-image"
             />
-          </button>
-
-          <span className="eyebrow">
-            A personal space
           </span>
-        </div>
+
+          <span className="identity-details">
+            <strong>Tom Schorel</strong>
+            <span>
+              Melbourne, Australia
+              <svg
+                className="identity-info"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5" />
+                <circle
+                  cx="12"
+                  cy="7.5"
+                  r="0.9"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </span>
+          </span>
+        </button>
 
         <h1>
-          Life is a<br />
-          work in progress.
+          <span>Entrepreneur.</span>
+          <span>Builder.</span>
+          <span className="headline-soft">
+            Curious by nature.
+          </span>
         </h1>
 
         <p className="introduction">
-          Ideas, experiences and everything in between.
+          A little about work, life and everything in between.
         </p>
 
         {/* Story Mode entry point */}
@@ -143,8 +171,8 @@ export default function Home() {
           </span>
 
           <span className="story-label">
-            <strong>Explore my story</strong>
-            <small>2006 to the present</small>
+            <strong>Career journey</strong>
+            <small>2006 to the present · Interactive</small>
           </span>
 
           <span
@@ -195,10 +223,6 @@ export default function Home() {
             />
           </div>
 
-          <span className="eyebrow">
-            Personal profile
-          </span>
-
           <h2>Tom Schorel</h2>
 
           <p>Melbourne, Australia</p>
@@ -206,8 +230,27 @@ export default function Home() {
           <div className="card-divider" />
 
           <div className="contact-links">
-            <a href="mailto:hello@tomschorel.com">
-              hello@tomschorel.com
+            <a
+              href="mailto:hello@tomschorel.com"
+              className="email-link"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+
+              <span>hello@tomschorel.com</span>
+              <span aria-hidden="true">↗</span>
             </a>
 
             <a
@@ -279,12 +322,30 @@ export default function Home() {
             )
           )}
 
-          <button
-            onClick={() => setPanel("profile")}
-          >
-            Contact
-            <span aria-hidden="true">↗</span>
-          </button>
+          <div className="menu-contact-section">
+            <button
+              type="button"
+              className="menu-contact-button"
+              onClick={() => setPanel("profile")}
+            >
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+              <span>Contact</span>
+            </button>
+          </div>
         </nav>
       )}
 
