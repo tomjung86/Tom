@@ -162,24 +162,31 @@ export default function Home() {
 
         {/* Story Mode entry point */}
 
-        <Link
-          href="/story"
-          className="glass story-button"
-        >
-          <span className="portal" aria-hidden="true">
-            ↗
+        <Link href="/story" className="journey-entry">
+          <span className="journey-portal" aria-hidden="true">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M8 24 24 8M10 8h14v14" />
+            </svg>
           </span>
 
-          <span className="story-label">
+          <span className="journey-content">
             <strong>Career journey</strong>
             <small>2006 to the present · Interactive</small>
-          </span>
 
-          <span
-            className="story-arrow"
-            aria-hidden="true"
-          >
-            →
+            <span className="journey-track" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, index) => (
+                <span key={index} className="journey-marker" />
+              ))}
+            </span>
           </span>
         </Link>
       </section>
