@@ -1,0 +1,73 @@
+.scene {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 48px);
+  align-items: center;
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  padding: clamp(90px, 14vh, 180px) clamp(24px, 6vw, 80px);
+  box-sizing: border-box;
+}
+
+.map {
+  grid-column: 1 / 10;
+  grid-row: 1;
+}
+
+.identity {
+  grid-column: 8 / 13;
+  grid-row: 2;
+  padding-block: 24px;
+}
+
+.identity p {
+  margin: 0;
+  font-size: clamp(18px, 2.3vw, 32px);
+  line-height: 1.6;
+  letter-spacing: -0.04em;
+}
+
+.identity p:last-child {
+  color: #a4a4aa;
+}
+
+.statements {
+  grid-column: 2 / 12;
+  padding-block: clamp(60px, 12vh, 140px);
+}
+
+.statements p {
+  margin: 0;
+  font-size: clamp(36px, 6.8vw, 94px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.065em;
+}
+
+.statements > div:nth-child(2) {
+  margin-left: 8%;
+  color: #b9b9bd;
+}
+
+.statements > div:nth-child(3) {
+  margin-left: 16%;
+  color: #eac5a1;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 64px 18px;
+  }
+
+  .map,
+  .identity,
+  .statements {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .statements > div:nth-child(n) {
+    margin-left: 0;
+  }
+}

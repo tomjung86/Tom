@@ -1,0 +1,8 @@
+.canvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  overflow: clip;
+  color: #f5f3ef;
+}

@@ -1,0 +1,67 @@
+.scene {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  padding: 80px clamp(24px, 6vw, 80px) 180px;
+  box-sizing: border-box;
+}
+
+.label {
+  grid-column: 3 / 13;
+}
+
+.label p {
+  margin: 0;
+  color: #eac5a1;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.station {
+  grid-column: 3 / 13;
+}
+
+.language {
+  grid-column: 1 / 6;
+  position: relative;
+  z-index: 1;
+  margin-top: -70px;
+}
+
+.languageContent {
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.languageContent span {
+  display: block;
+  font-size: clamp(48px, 7vw, 94px);
+  line-height: 1.2;
+  letter-spacing: -0.08em;
+}
+
+.languageContent p {
+  max-width: 240px;
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 64px 18px;
+  }
+
+  .label,
+  .station,
+  .language {
+    grid-column: 1;
+  }
+
+  .language {
+    margin-top: 0;
+  }
+}

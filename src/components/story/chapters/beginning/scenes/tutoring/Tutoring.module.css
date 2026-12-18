@@ -1,0 +1,104 @@
+.scene {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  padding: 100px clamp(24px, 6vw, 80px) 160px;
+  box-sizing: border-box;
+}
+
+.heading {
+  grid-column: 1 / 13;
+  padding-bottom: 50px;
+}
+
+.heading p {
+  margin: 0 0 14px;
+  color: #eac5a1;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: clamp(42px, 7vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+}
+
+.morning {
+  grid-column: 1 / 8;
+}
+
+.duration {
+  grid-column: 7 / 13;
+  margin-top: 90px;
+}
+
+.evening {
+  grid-column: 2 / 9;
+  margin-top: -20px;
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 210px;
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.time strong {
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.time span,
+.clients span {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.clients {
+  grid-column: 7 / 13;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 40px;
+}
+
+.clients strong {
+  font-size: clamp(64px, 10vw, 140px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  color: #eac5a1;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 64px 18px;
+  }
+
+  .heading,
+  .morning,
+  .duration,
+  .evening,
+  .clients {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .time {
+    min-height: 140px;
+  }
+}

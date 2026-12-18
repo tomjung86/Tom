@@ -1,24 +1,27 @@
+import StoryCanvas from "@/components/story/storytelling/canvas/StoryCanvas";
+import ScrollInvitation from "@/components/story/storytelling/canvas/ScrollInvitation";
+
+import Opening from "./scenes/opening/Opening";
+import Arrival from "./scenes/arrival/Arrival";
+import Seoul from "./scenes/seoul/Seoul";
+import Tutoring from "./scenes/tutoring/Tutoring";
+
 import styles from "./Beginning.module.css";
 
 export default function Beginning() {
   return (
-    <section
-      className={styles.chapter}
-      aria-labelledby="beginning-title"
-    >
-      <div className={styles.content}>
-        <span className={styles.eyebrow}>
-          The Beginning
-        </span>
+    <StoryCanvas>
+      <div className={styles.opening}>
+        <Opening />
 
-        <h1 id="beginning-title" className={styles.year}>
-          2006
-        </h1>
-
-        <p className={styles.subtitle}>
-          South Korea
-        </p>
+        <div className={styles.invitation}>
+          <ScrollInvitation targetId="beginning-arrival" />
+        </div>
       </div>
-    </section>
+
+      <Arrival />
+      <Seoul />
+      <Tutoring />
+    </StoryCanvas>
   );
 }

@@ -1,0 +1,73 @@
+.invitation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 250ms ease;
+}
+
+.invitation:hover {
+  color: #eac5a1;
+}
+
+.invitation:focus-visible {
+  outline: 1px solid #eac5a1;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 38px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 14px;
+  background: #eac5a1;
+  box-shadow: 0 0 8px #eac5a1;
+  animation: travel 2.4s ease-in-out infinite;
+}
+
+@keyframes travel {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(38px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    animation: none;
+    top: 12px;
+  }
+}
