@@ -57,7 +57,7 @@ export default function ContactPanel({
               </svg>
 
               <span>hello@tomschorel.com</span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">↗︎</span>
             </a>
 
             <a
@@ -87,7 +87,7 @@ export default function ContactPanel({
               </svg>
 
               <span>LinkedIn</span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">↗︎</span>
             </a>
           </div>
         </section>

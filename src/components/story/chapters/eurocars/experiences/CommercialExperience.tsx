@@ -20,7 +20,7 @@ export default function CommercialExperience() {
         aria-haspopup="dialog"
       >
         <span className={styles.circle} aria-hidden="true">
-          ↗
+          ↗︎
         </span>
 
         <span className={styles.label}>

@@ -297,7 +297,7 @@ export default function ShapeitExperience() {
         onClick={() => setOpen(true)}
       >
         Try the concept
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">↗︎</span>
       </button>
 
       {open && (

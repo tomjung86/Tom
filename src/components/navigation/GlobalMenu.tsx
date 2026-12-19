@@ -72,7 +72,7 @@ export default function GlobalMenu() {
               <span className="eyebrow">Explore</span>
 
               <Link href="/" onClick={close}>
-                Home <span aria-hidden="true">↗</span>
+                Home <span aria-hidden="true">↗︎</span>
               </Link>
 
               <a
@@ -93,7 +93,7 @@ export default function GlobalMenu() {
                   setPanel("career");
                 }}
               >
-                Career <span aria-hidden="true">↗</span>
+                Career <span aria-hidden="true">↗︎</span>
               </a>
 
               <a
@@ -103,7 +103,7 @@ export default function GlobalMenu() {
                   setPanel("about");
                 }}
               >
-                About me <span aria-hidden="true">↗</span>
+                About me <span aria-hidden="true">↗︎</span>
               </a>
 
               <a
@@ -113,7 +113,7 @@ export default function GlobalMenu() {
                   setPanel("contact");
                 }}
               >
-                Contact <span aria-hidden="true">↗</span>
+                Contact <span aria-hidden="true">↗︎</span>
               </a>
             </nav>
           )}

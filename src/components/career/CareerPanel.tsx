@@ -179,7 +179,7 @@ export default function CareerPanel({
               className={styles.journey}
               onClick={onClose}
             >
-              Explore journey <span>↗</span>
+              Explore journey <span>↗︎</span>
             </Link>
           </footer>
         </div>

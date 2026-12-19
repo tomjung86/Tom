@@ -234,7 +234,7 @@ export default function Home() {
                 onClick={closePanels}
               >
                 {item.label}
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">↗︎</span>
               </Link>
             ) : (
               <a
@@ -246,7 +246,7 @@ export default function Home() {
                 }}
               >
                 {item.label}
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">↗︎</span>
               </a>
             )
           )}
@@ -325,7 +325,7 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Photography by Pixabay / Pexels ↗
+          Photography by Pixabay / Pexels ↗︎
         </a>
 
         <span>© Tom Schorel</span>
