@@ -1,0 +1,55 @@
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.inventory {
+  opacity: clamp(0, calc((var(--scene-progress, 0) - var(--car-index) * .018) * 9), 1);
+}
+
+.discount {
+  opacity: clamp(0, calc((var(--scene-progress, 0) - .23 - var(--car-index) * .009) * 9), 1);
+}
+
+.foreground {
+  opacity: clamp(0, calc((var(--scene-progress, 0) - .38) * 7), 1);
+  transform: translateY(calc(18px * (1 - clamp(0, (var(--scene-progress, 0) - .38) * 7, 1))));
+}
+
+.characters {
+  opacity: 1;
+}
+
+.dealerArm {
+  transform-box: view-box;
+  transform-origin: 24px 29px;
+  transform: rotate(calc(-5deg * clamp(0, (var(--scene-progress, 0) - .52) * 5, 1)));
+}
+
+.tomArm {
+  transform-box: view-box;
+  transform-origin: -24px 28px;
+  transform: rotate(calc(5deg * clamp(0, (var(--scene-progress, 0) - .68) * 5, 1)));
+}
+
+.brochures {
+  opacity: clamp(0, calc((var(--scene-progress, 0) - .72) * 8), 1);
+  transform: translateX(calc(-42px + 75px * clamp(0, (var(--scene-progress, 0) - .78) * 5, 1)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inventory,
+  .discount,
+  .foreground,
+  .brochures {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dealerArm,
+  .tomArm {
+    transform: none;
+  }
+}

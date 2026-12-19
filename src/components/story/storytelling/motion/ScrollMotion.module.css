@@ -37,3 +37,15 @@
     transition: none;
   }
 }
+
+
+/* Editorial content remains immediately accessible. */
+
+.motion,
+.motion[data-revealed],
+.motion[data-effect] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: none;
+}

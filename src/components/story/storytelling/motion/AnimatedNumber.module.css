@@ -1,0 +1,31 @@
+.number {
+  position: relative;
+  display: inline-grid;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reserve {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.display {
+  grid-area: 1 / 1;
+  justify-self: center;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.display > span {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}

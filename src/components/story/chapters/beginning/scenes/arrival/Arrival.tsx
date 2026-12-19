@@ -15,7 +15,7 @@ export default function Arrival() {
       className={styles.scene}
       aria-label="Moving to South Korea"
     >
-      <StickyScene>
+      <StickyScene sceneId="two-worlds" duration={3200}>
         <div className={styles.journey}>
           <div className={styles.illustration}>
             <TwoWorlds />

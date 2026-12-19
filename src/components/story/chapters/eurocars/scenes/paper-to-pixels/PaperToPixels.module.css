@@ -1,0 +1,111 @@
+.scene {
+  width: 100%;
+  min-width: 0;
+}
+
+.composition {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(16px, 2.5cqw, 32px);
+  width: min(100%, 1100px);
+  margin: auto;
+  padding: clamp(36px, 5cqw, 72px)
+           clamp(24px, 5cqw, 80px);
+  text-align: center;
+}
+
+.heading {
+  display: grid;
+  gap: 12px;
+}
+
+.heading span {
+  color: #eac5a1;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #f5f3ef;
+  font-size: clamp(30px, 5.5cqw, 76px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.illustration {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  overflow: visible;
+}
+
+.brochures {
+  --reveal: clamp(0, calc(var(--scene-progress, 1) * 4 + .2), 1);
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 14px));
+}
+
+.fax {
+  --reveal: clamp(0, calc((var(--scene-progress, 1) - .15) * 3.5), 1);
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 14px));
+}
+
+.contract {
+  --paper: clamp(0, calc((var(--scene-progress, 1) - .25) * 4), 1);
+  transform: translateY(calc((1 - var(--paper)) * 75px));
+}
+
+.tablet {
+  --reveal: clamp(0, calc((var(--scene-progress, 1) - .4) * 3), 1);
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 18px));
+}
+
+.screen {
+  opacity: clamp(0, calc((var(--scene-progress, 1) - .7) * 5), 1);
+}
+
+.captions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 900px);
+  color: #eac5a1;
+  font-size: clamp(11px, 1.5cqw, 17px);
+}
+
+.narrative {
+  max-width: 740px;
+  margin: 12px auto 0;
+  color: #aeb7bc;
+  font-size: clamp(15px, 1.7cqw, 22px);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+@container story (max-width: 650px) {
+  .composition {
+    padding-block: 48px;
+  }
+
+  .captions {
+    gap: 8px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brochures,
+  .fax,
+  .contract,
+  .tablet,
+  .screen {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -214,3 +214,175 @@
     color: #15191d;
   }
 }
+
+
+/* Context-aware story navigation */
+
+.portal {
+  text-decoration: none;
+}
+
+.finaleSecondary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 30px;
+  background: transparent;
+  color: #aeb5bb;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  color: #eac5a1;
+  border-color: rgba(234,197,161,.6);
+  background: rgba(234,197,161,.04);
+}
+
+.secondary:focus-visible {
+  outline: 2px solid #8bafc4;
+  outline-offset: 4px;
+}
+
+.secondary span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.arrows {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease;
+}
+
+:global([data-finale-visible="true"]) .arrows {
+  opacity: 0;
+  visibility: hidden;
+}
+
+:global([data-finale-visible="true"]) .arrow {
+  pointer-events: none;
+}
+
+.scrollCue {
+  position: fixed;
+  left: 50%;
+  bottom: 145px;
+  z-index: 15;
+
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 18px;
+
+  background: rgba(21,25,29,.7);
+  backdrop-filter: blur(8px);
+  color: #b8bec4;
+
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .035em;
+
+  cursor: pointer;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+
+  transform: translate(-50%, 6px);
+
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease,
+    visibility 350ms ease;
+}
+
+.scrollCue[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  color: #eac5a1;
+}
+
+.scrollCue:focus-visible {
+  outline: 2px solid #8bafc4;
+  outline-offset: 4px;
+}
+
+.scrollCue[data-visible="true"] svg {
+  animation: scrollInvitation 2.4s ease-in-out infinite;
+}
+
+@keyframes scrollInvitation {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .scrollCue {
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: calc(50% - 25px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrows,
+  .scrollCue,
+  .secondary {
+    transition: none;
+  }
+
+  .scrollCue[data-visible="true"] svg {
+    animation: none;
+  }
+}
+
+
+/* Compact navigation integration */
+
+.scrollCue {
+  bottom: 124px;
+}
+
+@media (max-width: 800px) {
+  .arrows {
+    display: none;
+  }
+
+  .scrollCue {
+    left: 50%;
+    bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+}

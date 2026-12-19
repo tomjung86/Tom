@@ -17,7 +17,7 @@ export default function FirstIdea() {
         <h2>A country eager to learn English.</h2>
       </ScrollMotion>
 
-      <StickyScene>
+      <StickyScene sceneId="first-idea" duration={2600}>
         <div className={styles.composition}>
           <div className={styles.market}>
             <div className={styles.demand}>

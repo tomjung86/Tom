@@ -1,3 +1,4 @@
+import AnimatedNumber from "@/components/story/storytelling/motion/AnimatedNumber";
 import ScrollMotion from "@/components/story/storytelling/motion/ScrollMotion";
 import StickyScene from "@/components/story/storytelling/canvas/StickyScene";
 import { beginningContent } from "@/content/story/beginning/content";
@@ -110,30 +111,21 @@ export default function Tutoring() {
       className={styles.scene}
       aria-label="Validation and growth of my first business"
     >
-      <StickyScene className={styles.sequence}>
+      <StickyScene sceneId="tutoring" duration={3200} className={styles.sequence}>
         <div className={styles.composition}>
-
-          <div className={styles.headings}>
-            <h2 className={styles.validationHeading}>
-              {content.validation.heading}
-            </h2>
-
-            <h2 className={styles.scaleHeading}>
-              {content.scale.heading}
-            </h2>
-          </div>
 
           <GrowthIllustration />
 
           <div className={styles.results}>
             <div className={styles.validationResults}>
+              <h2>{content.validation.heading}</h2>
               <div className={styles.metrics}>
                 <div>
-                  <strong>{content.validation.teachers}</strong>
+                  <strong><AnimatedNumber value={content.validation.teachers} duration={600} /></strong>
                   <span>Teacher</span>
                 </div>
                 <div>
-                  <strong>{content.validation.clients}</strong>
+                  <strong><AnimatedNumber value={content.validation.clients} duration={750} /></strong>
                   <span>Paying clients</span>
                 </div>
               </div>
@@ -142,13 +134,14 @@ export default function Tutoring() {
             </div>
 
             <div className={styles.scaleResults}>
+              <h2>{content.scale.heading}</h2>
               <div className={styles.metrics}>
                 <div>
-                  <strong>{content.scale.teachers}</strong>
+                  <strong><AnimatedNumber value={content.scale.teachers} duration={650} /></strong>
                   <span>Teachers</span>
                 </div>
                 <div>
-                  <strong>{content.scale.clients}+</strong>
+                  <strong><AnimatedNumber value={content.scale.clients} suffix="+" duration={950} /></strong>
                   <span>Paying clients</span>
                 </div>
               </div>

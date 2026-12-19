@@ -23,7 +23,7 @@ export default function Crossroads() {
         </p>
       </ScrollMotion>
 
-      <StickyScene className={styles.sequence}>
+      <StickyScene sceneId="boutique-dealership" duration={3800} className={styles.sequence}>
         <div className={styles.composition}>
           <div className={styles.proposition}>
             <p className={styles.eyebrow}>The natural next step</p>

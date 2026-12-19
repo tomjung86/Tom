@@ -52,7 +52,7 @@ export default function BusinessModel() {
         <p>{content.description}</p>
       </ScrollMotion>
 
-      <StickyScene>
+      <StickyScene sceneId="operating-model" duration={3200}>
         <div className={styles.composition}>
           <div className={styles.comparison}>
             <OperatingFlow

@@ -1,7 +1,223 @@
-.environment {
-  background: radial-gradient(
-    ellipse at 75% 25%,
-    #253b43,
-    #101114 80%
+.chapter {
+  width: 100%;
+  min-width: 0;
+  color: #e6eeeb;
+  background:
+    radial-gradient(ellipse at 50% 4%, #29454a 0%, transparent 24%),
+    radial-gradient(ellipse at 80% 65%, #1d3438 0%, transparent 40%),
+    #111b1e;
+}
+
+.opening,
+.editorial,
+.copy,
+.closing {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.opening {
+  min-height: max(440px, calc(100svh - 240px));
+  padding: 24px 24px 40px;
+  gap: 12px;
+}
+
+.opening h1 {
+  font-size: clamp(65px, 11cqw, 140px);
+  font-weight: 300;
+  letter-spacing: -.075em;
+  line-height: 1;
+  margin: 0;
+}
+
+.opening p {
+  font-size: clamp(18px, 2.4cqw, 28px);
+  color: #b5cdca;
+  margin: 0 0 24px;
+}
+
+.heroProduct {
+  width: clamp(160px, 25cqw, 280px);
+  animation: assemble 1.2s ease-out both;
+}
+
+.eyebrow {
+  color: #a1c6bf;
+  font-size: 11px;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.scene,
+.editorial,
+.closing {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  padding: clamp(40px, 7cqw, 90px)
+    clamp(20px, 5cqw, 64px);
+}
+
+.editorial {
+  min-height: 55svh;
+}
+
+.copy {
+  max-width: 760px;
+  margin-inline: auto;
+  gap: 16px;
+}
+
+.copy h2,
+.editorial h2,
+.closing h2 {
+  font-size: clamp(30px, 5cqw, 62px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  font-weight: 400;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.copy p,
+.editorial p,
+.closing p {
+  max-width: 620px;
+  color: #b9ceca;
+  font-size: clamp(16px, 1.8cqw, 21px);
+  line-height: 1.65;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.art {
+  display: block;
+  width: min(100%, 850px);
+  height: auto;
+  margin: 24px auto;
+  overflow: visible;
+}
+
+.arrivalPlane {
+  transform: translateX(
+    calc(320px * var(--scene-progress, 1))
   );
+}
+
+.station,
+.networkNode {
+  opacity: clamp(
+    .16,
+    calc((var(--scene-progress, 1) - var(--delay, 0)) * 3),
+    1
+  );
+}
+
+.station {
+  transform: translateY(
+    calc(12px * (1 - var(--scene-progress, 1)))
+  );
+}
+
+.finishedProduct {
+  opacity: clamp(
+    .12,
+    calc((var(--scene-progress, 1) - .5) * 3),
+    1
+  );
+}
+
+.closing {
+  padding-bottom: 32px;
+}
+
+.closing .finalStatement {
+  margin-top: 24px;
+  max-width: 800px;
+  font-size: clamp(24px, 3.5cqw, 42px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+  color: #e6eeeb;
+  text-wrap: balance;
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .opening {
+    min-height: max(420px, calc(100svh - 150px));
+  }
+
+  .scene {
+    padding-block: 36px;
+  }
+
+  .editorial {
+    min-height: 45svh;
+  }
+
+  .art {
+    margin-block: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroProduct {
+    animation: none;
+  }
+
+  .station,
+  .networkNode,
+  .finishedProduct {
+    opacity: 1;
+    transform: none;
+  }
+
+  .arrivalPlane {
+    transform: translateX(320px);
+  }
+}
+
+.milestones {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  max-width: 850px;
+  margin-block: 24px;
+}
+
+.milestones h2 {
+  font-size: clamp(25px, 4cqw, 48px);
+  text-wrap: balance;
+}
+
+.closing .finalStatement {
+  color: #b5cdca;
+  margin-top: 40px;
+}
+
+/* Compact Dsmile ending */
+.closing {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.closing .finalStatement {
+  margin-top: 24px;
+}
+
+.chapter {
+  padding-bottom: 0;
 }

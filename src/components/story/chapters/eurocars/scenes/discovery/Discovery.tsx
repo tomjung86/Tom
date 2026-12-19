@@ -14,7 +14,7 @@ export default function Discovery() {
         <p>{content.introduction}</p>
       </ScrollMotion>
 
-      <StickyScene>
+      <StickyScene sceneId="z4-discovery" duration={1800}>
         <div className={styles.vehicle}>
           <div className={styles.car}>
             <Roadster />

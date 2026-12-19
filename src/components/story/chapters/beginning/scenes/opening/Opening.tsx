@@ -1,3 +1,4 @@
+import AnimatedNumber from "@/components/story/storytelling/motion/AnimatedNumber";
 import styles from "./Opening.module.css";
 
 export default function Opening() {
@@ -12,7 +13,11 @@ export default function Opening() {
         </span>
 
         <h1 id="beginning-title" className={styles.year}>
-          2006
+          <AnimatedNumber
+            value={2006}
+            from="currentYear"
+            duration={1200}
+          />
         </h1>
 
         <p className={styles.subtitle}>

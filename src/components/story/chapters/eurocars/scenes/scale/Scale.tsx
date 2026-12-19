@@ -1,3 +1,4 @@
+import AnimatedNumber from "@/components/story/storytelling/motion/AnimatedNumber";
 import ScrollMotion from "@/components/story/storytelling/motion/ScrollMotion";
 import CommercialExperience from "../../experiences/CommercialExperience";
 import styles from "./Scale.module.css";
@@ -12,21 +13,21 @@ export default function Scale() {
       <div className={styles.metrics}>
         <ScrollMotion effect="rise">
           <div className={styles.metric}>
-            <strong>US$50M</strong>
+            <strong><AnimatedNumber value={50} prefix="US$" suffix="M" duration={1200} /></strong>
             <span>Peak annual revenue</span>
           </div>
         </ScrollMotion>
 
         <ScrollMotion effect="rise">
           <div className={styles.metric}>
-            <strong>12</strong>
+            <strong><AnimatedNumber value={12} duration={750} /></strong>
             <span>Vehicle buyers</span>
           </div>
         </ScrollMotion>
 
         <ScrollMotion effect="rise">
           <div className={styles.metric}>
-            <strong>400+</strong>
+            <strong><AnimatedNumber value={400} suffix="+" duration={1000} /></strong>
             <span>Vehicles sold</span>
           </div>
         </ScrollMotion>

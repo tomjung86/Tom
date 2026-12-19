@@ -1,0 +1,213 @@
+.scene {
+  width: 100%;
+  min-width: 0;
+}
+
+.introduction,
+.closing {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 55svh;
+  max-width: 1000px;
+  margin: auto;
+  padding: 60px clamp(24px, 5cqw, 80px);
+  text-align: center;
+}
+
+.eyebrow {
+  color: #eac5a1;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.introduction h2,
+.closing h2 {
+  max-width: 850px;
+  margin: 0;
+  color: #f5f3ef;
+  font-size: clamp(30px, 5.5cqw, 76px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.introduction p,
+.narrative p {
+  max-width: 590px;
+  margin: 0;
+  color: #aeb7bc;
+  font-size: clamp(15px, 1.7cqw, 22px);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.sequence {
+  min-height: calc(var(--scene-viewport, 100svh) * 3.2);
+}
+
+.composition {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 1100px);
+  margin: auto;
+  padding: 12px clamp(24px, 5cqw, 80px);
+}
+
+.composition > svg {
+  width: min(100%, 820px);
+  max-height: calc(var(--scene-viewport, 100svh) * .65);
+}
+
+.narrative {
+  display: grid;
+  width: 100%;
+  min-height: 130px;
+  text-align: center;
+}
+
+.narrative > div {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+}
+
+.narrative h3 {
+  margin: 0;
+  color: #f5f3ef;
+  font-size: clamp(24px, 3.8cqw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.market {
+  opacity: clamp(0, calc((.43 - var(--scene-progress, 0)) * 10), 1);
+}
+
+.advantage {
+  opacity: min(
+    clamp(0, calc((var(--scene-progress, 0) - .43) * 10), 1),
+    clamp(0, calc((.72 - var(--scene-progress, 0)) * 10), 1)
+  );
+}
+
+.agreement {
+  opacity: clamp(0, calc((var(--scene-progress, 0) - .72) * 10), 1);
+}
+
+.closing h2 {
+  color: #eac5a1;
+}
+
+@container story (max-width: 650px) {
+  .sequence {
+    min-height: auto;
+    --scene-progress: 1 !important;
+  }
+
+  .composition {
+    padding-block: 30px;
+  }
+
+  .composition > svg {
+    max-height: none;
+  }
+
+  .narrative {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-block: 30px;
+  }
+
+  .narrative > div {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequence {
+    min-height: auto;
+    --scene-progress: 1 !important;
+  }
+
+  .narrative {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .narrative > div {
+    opacity: 1;
+  }
+}
+
+
+/* Negotiation alignment refinement */
+
+.introduction > div,
+.closing > div {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 100%;
+  gap: 18px;
+  text-align: center;
+}
+
+.introduction h2,
+.introduction p,
+.closing h2 {
+  margin-inline: auto;
+}
+
+.composition {
+  align-items: center;
+}
+
+
+/* Permanent editorial narrative beneath animated artwork. */
+
+.narrative {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(20px, 4cqw, 56px);
+  min-height: 0;
+  padding-block: 24px;
+}
+
+.narrative > div {
+  grid-area: auto;
+  align-content: start;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.narrative h3 {
+  font-size: clamp(18px, 2.2cqw, 30px);
+  line-height: 1.25;
+}
+
+.market,
+.advantage,
+.agreement {
+  opacity: 1;
+  transform: none;
+}
+
+@container story (max-width: 650px) {
+  .narrative {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+}

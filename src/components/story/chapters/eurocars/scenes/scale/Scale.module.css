@@ -62,3 +62,12 @@
     font-size: clamp(48px, 13cqw, 82px);
   }
 }
+
+
+/* Preserve metric typography inside animated counters. */
+.metric strong span {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+}

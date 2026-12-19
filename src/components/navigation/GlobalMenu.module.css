@@ -1,0 +1,62 @@
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: inherit;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.trigger:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+.menu {
+  position: fixed;
+  top: 76px;
+  right: 24px;
+  left: auto;
+  bottom: auto;
+}
+
+@media (max-width: 600px) {
+  .trigger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .menu {
+    top: 66px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+.menu a[aria-current="page"] {
+  color: #e3c5a5;
+  background: rgba(227, 197, 165, .07);
+}
+
+.activeDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e3c5a5;
+  box-shadow: 0 0 8px rgba(227, 197, 165, .35);
+}

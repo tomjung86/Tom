@@ -944,3 +944,17 @@ a {
     height: 15px;
   }
 }
+
+/* Discreet photography attribution */
+.bottom-bar a {
+  font-size: 9px;
+  font-weight: 400;
+  opacity: .5;
+  letter-spacing: .02em;
+  transition: opacity 250ms ease;
+}
+
+.bottom-bar a:hover,
+.bottom-bar a:focus-visible {
+  opacity: 1;
+}

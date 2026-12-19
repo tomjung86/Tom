@@ -1,5 +1,6 @@
 "use client";
 
+import GlobalMenu from "../navigation/GlobalMenu";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { ComponentType } from "react";
@@ -8,17 +9,15 @@ import { chapters } from "@/content/story/chapters";
 
 import Beginning from "./chapters/beginning/Beginning";
 import Eurocars from "./chapters/eurocars/Eurocars";
-import Seoul from "./chapters/seoul/Seoul";
 import Shapeit from "./chapters/shapeit/Shapeit";
-import Australia from "./chapters/australia/Australia";
 import Dsmile from "./chapters/dsmile/Dsmile";
-import Antler from "./chapters/antler/Antler";
 import Uber from "./chapters/uber/Uber";
 
 import Timeline from "./navigation/Timeline";
 import ReadingProgress from "./navigation/ReadingProgress";
 import ChapterFinale from "./navigation/ChapterFinale";
 import ChapterArrows from "./navigation/ChapterArrows";
+import NavigationAwareness from "./navigation/NavigationAwareness";
 
 import styles from "./StoryMode.module.css";
 
@@ -27,11 +26,8 @@ type ChapterId = (typeof chapters)[number]["id"];
 const chapterComponents = {
   beginning: Beginning,
   eurocars: Eurocars,
-  seoul: Seoul,
   shapeit: Shapeit,
-  australia: Australia,
   dsmile: Dsmile,
-  antler: Antler,
   uber: Uber,
 } satisfies Record<ChapterId, ComponentType>;
 
@@ -110,7 +106,7 @@ export default function StoryMode() {
 
 
   return (
-    <main className={styles.container}>
+    <main className={styles.container} data-story-shell>
       <header className={styles.header}>
         <Link href="/" className={styles.back}>
           <span aria-hidden="true">←</span>
@@ -122,10 +118,14 @@ export default function StoryMode() {
           <span className={styles.brandDivider}>/</span>
           Story mode
         </span>
+        <GlobalMenu />
       </header>
 
       <div className={styles.viewport} data-story-viewport>
         <ReadingProgress key={`progress-${activeChapter.id}`} />
+        <NavigationAwareness
+          key={`awareness-${activeChapter.id}`}
+        />
         <div
           key={activeChapter.id}
           className={styles.chapterFrame}
@@ -133,13 +133,21 @@ export default function StoryMode() {
         >
           <ActiveChapter />
 
-          {nextChapter && (
-            <ChapterFinale
-              title={nextChapter.title}
-              number={chapterIndex + 2}
-              onContinue={() => selectChapter(nextChapter.id)}
-            />
-          )}
+          <ChapterFinale
+            title={nextChapter?.title}
+            number={chapterIndex + 2}
+            previousTitle={previousChapter?.title}
+            onBack={
+              previousChapter
+                ? () => selectChapter(previousChapter.id)
+                : undefined
+            }
+            onContinue={
+              nextChapter
+                ? () => selectChapter(nextChapter.id)
+                : undefined
+            }
+          />
         </div>
       </div>
 
